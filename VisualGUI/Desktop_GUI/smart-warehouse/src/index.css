@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --neon-cyan: #00FFFF;
+  --neon-amber: #FFB000;
+  --neon-red: #FF0040;
+  --neon-green: #00FF88;
+  --bg-dark: #0A0A0F;
+  --bg-darker: #050508;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-dark);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Custom Scrollbar for Terminal */
+.terminal-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.terminal-scroll::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.terminal-scroll::-webkit-scrollbar-thumb {
+  background: var(--neon-cyan);
+  border-radius: 2px;
+}
+
+/* Glassmorphism Panels */
+.glass-panel {
+  background: rgba(10, 10, 15, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 255, 255, 0.15);
+  box-shadow: 
+    0 0 20px rgba(0, 255, 255, 0.05),
+    inset 0 0 40px rgba(0, 255, 255, 0.02);
+}
+
+/* Neon Glow Effects */
+.glow-cyan {
+  text-shadow: 
+    0 0 5px var(--neon-cyan),
+    0 0 10px var(--neon-cyan),
+    0 0 20px var(--neon-cyan);
+}
+
+.glow-amber {
+  text-shadow: 
+    0 0 5px var(--neon-amber),
+    0 0 10px var(--neon-amber),
+    0 0 20px var(--neon-amber);
+}
+
+.glow-red {
+  text-shadow: 
+    0 0 5px var(--neon-red),
+    0 0 10px var(--neon-red),
+    0 0 20px var(--neon-red);
+}
+
+/* World Space Label Styling */
+.world-label {
+  background: rgba(10, 10, 15, 0.9);
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 11px;
+  color: #fff;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateY(-100%);
+}
+
+.world-label.violation {
+  border-color: var(--neon-red);
+  animation: violation-pulse 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes violation-pulse {
+  from {
+    box-shadow: 0 0 5px var(--neon-red);
+  }
+  to {
+    box-shadow: 0 0 20px var(--neon-red), 0 0 40px var(--neon-red);
+  }
+}
+
+/* Scan Line Effect */
+.scan-line::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+  animation: scan 3s linear infinite;
+}
+
+@keyframes scan {
+  0% { top: 0; opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}

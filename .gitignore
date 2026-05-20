@@ -1,0 +1,63 @@
+# Local environments and editor files
+.venv/
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Django / databases
+*.sqlite3
+*.db
+staticfiles/
+
+docs/
+
+# Node / frontend build artifacts
+node_modules/
+dist/
+build/
+.next/
+.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Runtime/generated media
+uploads/
+outputs/
+evidence/
+models/
+
+# Local model weights and large demo assets
+*.pt
+*.pth
+*.onnx
+*.engine
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+
+# Local scratch files
+test.py
+test1.py
+*.tmp
+
+# Legacy/scratch folders from early experiments
+SentryNet/
+AboutPageDemo/
+text
+text2
